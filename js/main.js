@@ -2,13 +2,13 @@
    CONFIGURACIÓN CENTRAL
    ============================================================ */
 const WEDDING = {
-  date: '2027-01-16T15:00:00-04:00',  // hora Bolivia (UTC-4)
+  date: '2027-01-16T15:30:00-04:00',  // hora Bolivia (UTC-4)
   end:  '2027-01-16T23:59:00-04:00',
   tz:   'America/La_Paz',
   venue: 'Salón de eventos La Jarka',
   maps: 'https://maps.app.goo.gl/422GLMXB7XAjkV9h9',
   gallery: 'https://photos.app.goo.gl/UMYVJ3QU7gmjgiTY9',
-  rsvpEndpoint: 'https://script.google.com/macros/s/AKfycbzJ4kx84W3arAiJLyMnHBinfUdPcG80scgXjXKKiUqQtcLMKW2JP1O5lCnZG_oOqknUeQ/exec',
+  rsvpEndpoint: 'https://script.google.com/macros/s/AKfycbyvbSE_x3V8z65uCRHq_1T3WjuCarDSmDegL4JR6njZ8NYtcIVddhqSxr9n_Zf-QfrNpg/exec',
 };
 
 /* ============================================================
@@ -309,7 +309,7 @@ const EVENT = {
   place: WEDDING.venue,
   maps:  WEDDING.maps,
 };
-const details = `Ceremonia religiosa a las 15:00 y celebración. Ubicación: ${EVENT.maps}`;
+const details = `Ceremonia religiosa a las 15:30 y celebración. Ubicación: ${EVENT.maps}`;
 
 document.getElementById('gcal').href =
   'https://calendar.google.com/calendar/render?action=TEMPLATE' +
