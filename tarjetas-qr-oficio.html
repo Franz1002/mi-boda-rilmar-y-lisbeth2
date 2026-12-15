@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tarjetas QR (Oficio) · Rilmar &amp; Lisbeth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #e8dfd0;
+            font-family: 'Cormorant Garamond', serif;
+            color: #2f1f1a;
+            padding: 1rem;
+        }
+
+        /* ===== Instrucciones ===== */
+        .instructions {
+            max-width: 720px;
+            margin: 0 auto 2rem;
+            background: #fffaf1;
+            padding: 1.8rem 2rem;
+            border-radius: 14px;
+            box-shadow: 0 8px 24px rgba(47, 31, 26, .15);
+            border: 1px solid rgba(166, 124, 90, .3);
+        }
+        .instructions h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.4rem;
+            color: #6b4a37;
+            margin-bottom: .6rem;
+            line-height: 1;
+        }
+        .instructions p {
+            font-size: 1.15rem;
+            line-height: 1.5;
+            margin-bottom: .7rem;
+        }
+        .instructions ul { margin: .6rem 0 1.2rem 1.5rem; }
+        .instructions li {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #4a3527;
+        }
+        .instructions strong { color: #6b4a37; }
+        .badge {
+            display: inline-block;
+            padding: .3rem .8rem;
+            background: #6b4a37;
+            color: #fdf6ea;
+            border-radius: 999px;
+            font-size: .85rem;
+            letter-spacing: .1em;
+            font-weight: 600;
+            margin-bottom: .6rem;
+        }
+        .print-btn {
+            display: inline-block;
+            padding: 1rem 2.4rem;
+            background: #6b4a37;
+            color: #fdf6ea;
+            border: 0;
+            border-radius: 999px;
+            font: 600 1rem/1 'Cormorant Garamond', serif;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(47, 31, 26, .25);
+            transition: transform .15s;
+            margin-top: .5rem;
+        }
+        .print-btn:active { transform: scale(.96); }
+
+        /* ===== Hoja OFICIO ===== */
+        .sheet {
+            width: 216mm;
+            height: 330mm;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr 1fr;
+            gap: 2mm;
+            background: #c9bfa8;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+        }
+
+        /* ===== Tarjeta (compacta) ===== */
+        .card {
+            position: relative;
+            background: #fdf6ea;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(166, 124, 90, .08), transparent 35%),
+                radial-gradient(circle at 85% 85%, rgba(166, 124, 90, .08), transparent 35%);
+            pointer-events: none;
+        }
+        .card__inner {
+            position: relative;
+            width: calc(100% - 8mm);
+            height: calc(100% - 8mm);
+            border: 1.2px solid #a67c5a;
+            border-radius: 2mm;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4mm 4mm;
+            text-align: center;
+            gap: 2mm;
+        }
+        .card__inner::before {
+            content: "";
+            position: absolute;
+            inset: 1.2mm;
+            border: 0.6px solid rgba(166, 124, 90, .4);
+            border-radius: 1mm;
+            pointer-events: none;
+        }
+        .card__mono {
+            font-family: 'Great Vibes', cursive;
+            font-size: 11mm;
+            color: #6b4a37;
+            line-height: 1;
+            display: flex;
+            align-items: baseline;
+            gap: 1mm;
+        }
+        .card__amp {
+            font-size: 6mm;
+            color: #a67c5a;
+            font-style: italic;
+            transform: translateY(-1mm);
+        }
+        .card__divider {
+            display: flex;
+            align-items: center;
+            gap: 1.5mm;
+            color: #a67c5a;
+            font-size: 2.5mm;
+            width: 55%;
+        }
+        .card__divider::before,
+        .card__divider::after {
+            content: "";
+            flex: 1;
+            height: 0.3mm;
+            background: #a67c5a;
+            opacity: .55;
+        }
+        .card__title {
+            font-size: 4.5mm;
+            font-weight: 700;
+            letter-spacing: 0.6mm;
+            text-transform: uppercase;
+            color: #6b4a37;
+            line-height: 1.15;
+        }
+        .card__qr {
+            width: 60mm;
+            height: 60mm;
+            padding: 1.5mm;
+            background: #ffffff;
+            border: 1px solid #a67c5a;
+            border-radius: 1.5mm;
+            box-shadow: 0 1mm 3mm rgba(47, 31, 26, .12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .card__qr img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .card__hint {
+            font-size: 3mm;
+            font-style: italic;
+            color: #7a5438;
+            letter-spacing: 0.1mm;
+            line-height: 1.1;
+        }
+        .card__date {
+            font-size: 2.8mm;
+            letter-spacing: 0.6mm;
+            text-transform: uppercase;
+            color: #a67c5a;
+            font-weight: 600;
+        }
+
+        /* ===== Impresión ===== */
+        @page {
+            size: 216mm 330mm;
+            margin: 0;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+                margin: 0;
+            }
+            .no-print { display: none !important; }
+            .sheet {
+                margin: 0;
+                box-shadow: none;
+            }
+            * {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                color-adjust: exact;
+            }
+        }
+
+        @media screen and (max-width: 900px) {
+            .sheet {
+                transform: scale(.5);
+                transform-origin: top center;
+                margin-left: -25%;
+                margin-bottom: -50%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="instructions no-print">
+        <span class="badge">TAMAÑO OFICIO</span>
+        <h1>💍 Tarjetas QR (Oficio)</h1>
+        <p>6 tarjetas por hoja <strong>Oficio</strong> (216 × 330 mm). Cada tarjeta mide ~107 × 109 mm con QR de
+            <strong>60 mm</strong>.</p>
+        <p><strong>Antes de imprimir</strong>:</p>
+        <ul>
+            <li>✓ <strong>Papel</strong> → <strong>Oficio</strong> (Legal / Folio)</li>
+            <li>✓ <strong>Gráficos de fondo</strong> → ACTIVADO</li>
+            <li>✓ <strong>Márgenes</strong> → Ninguno</li>
+            <li>✓ <strong>Escala</strong> → 100% (Tamaño real)</li>
+        </ul>
+        <p><strong>Nota</strong>: si tu impresora no tiene la opción "Oficio" o "Legal", selecciona <em>"Tamaño
+                personalizado"</em> y escribe <code>216 × 330 mm</code>.</p>
+        <button class="print-btn" onclick="window.print()">🖨️ Imprimir (Oficio)</button>
+    </div>
+
+    <div class="sheet">
+        <!-- Tarjeta 1 -->
+        <div class="card">
+            <div class="card__inner">
+                <div class="card__mono">
+                    <span>R</span><span class="card__amp">&amp;</span><span>L</span>
+                </div>
+                <div class="card__divider"><span>✦</span></div>
+                <h2 class="card__title">Comparte tus fotos</h2>
+                <div class="card__qr">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=800x800&qzone=2&data=https%3A%2F%2Fphotos.app.goo.gl%2FUMYVJ3QU7gmjgiTY9&color=2f1f1a&bgcolor=ffffff"
+                        alt="QR para subir fotos">
+                </div>
+                <p class="card__hint">Escanea con tu cámara</p>
+                <p class="card__date">16 · 01 · 2027</p>
+            </div>
+        </div>
+
+        <!-- Tarjeta 2 -->
+        <div class="card">
+            <div class="card__inner">
+                <div class="card__mono">
+                    <span>R</span><span class="card__amp">&amp;</span><span>L</span>
+                </div>
+                <div class="card__divider"><span>✦</span></div>
+                <h2 class="card__title">Comparte tus fotos</h2>
+                <div class="card__qr">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=800x800&qzone=2&data=https%3A%2F%2Fphotos.app.goo.gl%2FUMYVJ3QU7gmjgiTY9&color=2f1f1a&bgcolor=ffffff"
+                        alt="QR para subir fotos">
+                </div>
+                <p class="card__hint">Escanea con tu cámara</p>
+                <p class="card__date">16 · 01 · 2027</p>
+            </div>
+        </div>
+
+        <!-- Tarjeta 3 -->
+        <div class="card">
+            <div class="card__inner">
+                <div class="card__mono">
+                    <span>R</span><span class="card__amp">&amp;</span><span>L</span>
+                </div>
+                <div class="card__divider"><span>✦</span></div>
+                <h2 class="card__title">Comparte tus fotos</h2>
+                <div class="card__qr">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=800x800&qzone=2&data=https%3A%2F%2Fphotos.app.goo.gl%2FUMYVJ3QU7gmjgiTY9&color=2f1f1a&bgcolor=ffffff"
+                        alt="QR para subir fotos">
+                </div>
+                <p class="card__hint">Escanea con tu cámara</p>
+                <p class="card__date">16 · 01 · 2027</p>
+            </div>
+        </div>
+
+        <!-- Tarjeta 4 -->
+        <div class="card">
+            <div class="card__inner">
+                <div class="card__mono">
+                    <span>R</span><span class="card__amp">&amp;</span><span>L</span>
+                </div>
+                <div class="card__divider"><span>✦</span></div>
+                <h2 class="card__title">Comparte tus fotos</h2>
+                <div class="card__qr">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=800x800&qzone=2&data=https%3A%2F%2Fphotos.app.goo.gl%2FUMYVJ3QU7gmjgiTY9&color=2f1f1a&bgcolor=ffffff"
+                        alt="QR para subir fotos">
+                </div>
+                <p class="card__hint">Escanea con tu cámara</p>
+                <p class="card__date">16 · 01 · 2027</p>
+            </div>
+        </div>
+
+        <!-- Tarjeta 5 -->
+        <div class="card">
+            <div class="card__inner">
+                <div class="card__mono">
+                    <span>R</span><span class="card__amp">&amp;</span><span>L</span>
+                </div>
+                <div class="card__divider"><span>✦</span></div>
+                <h2 class="card__title">Comparte tus fotos</h2>
+                <div class="card__qr">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=800x800&qzone=2&data=https%3A%2F%2Fphotos.app.goo.gl%2FUMYVJ3QU7gmjgiTY9&color=2f1f1a&bgcolor=ffffff"
+                        alt="QR para subir fotos">
+                </div>
+                <p class="card__hint">Escanea con tu cámara</p>
+                <p class="card__date">16 · 01 · 2027</p>
+            </div>
+        </div>
+
+        <!-- Tarjeta 6 -->
+        <div class="card">
+            <div class="card__inner">
+                <div class="card__mono">
+                    <span>R</span><span class="card__amp">&amp;</span><span>L</span>
+                </div>
+                <div class="card__divider"><span>✦</span></div>
+                <h2 class="card__title">Comparte tus fotos</h2>
+                <div class="card__qr">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=800x800&qzone=2&data=https%3A%2F%2Fphotos.app.goo.gl%2FUMYVJ3QU7gmjgiTY9&color=2f1f1a&bgcolor=ffffff"
+                        alt="QR para subir fotos">
+                </div>
+                <p class="card__hint">Escanea con tu cámara</p>
+                <p class="card__date">16 · 01 · 2027</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
