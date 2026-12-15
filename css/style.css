@@ -294,7 +294,7 @@ body.locked {
   z-index: -1;
   background:
     linear-gradient(180deg, rgba(47, 31, 26, .2) 0%, rgba(47, 31, 26, .8) 100%),
-    url('../img/portada.jpg') center/cover no-repeat,
+    url('../img/portada.png') center/cover no-repeat,
     linear-gradient(160deg, var(--caramel), var(--brown));
   will-change: transform;
   animation: kenburns 18s ease-in-out infinite alternate;
