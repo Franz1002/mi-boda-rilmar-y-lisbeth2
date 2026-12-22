@@ -1,8 +1,8 @@
 const PREFIX = 'boda-rilmar-lisbeth-';   // en la copia: un prefijo distinto
-const CACHE = PREFIX + 'v3';             // súbelo a v3, v4… cuando publiques cambios
+const CACHE = PREFIX + 'v4';             // súbelo a v3, v4… cuando publiques cambios
 const ASSETS = [
   './', './index.html', './css/style.css', './js/main.js', './manifest.json',
-  './img/portada.png', './img/foto3.jpeg', './img/salon.jpg',
+  './img/portada-fondo.jpg', './img/foto3.jpeg', './img/salon.jpg',
 ];
 
 self.addEventListener('install', (e) => {
