@@ -304,7 +304,7 @@ rsvpForm.addEventListener('submit', async (e) => {
    ============================================================ */
 const EVENT = {
   title: 'Boda de Rilmar y Lisbeth',
-  start: '20270116T190000Z',  // 15:00 Bolivia = 19:00 UTC
+  start: '20270116T193000Z',  // 15:30 Bolivia = 19:30 UTC
   end:   '20270117T040000Z',  // 00:00 Bolivia del día siguiente
   place: WEDDING.venue,
   maps:  WEDDING.maps,
