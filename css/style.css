@@ -29,8 +29,16 @@ html {
 body {
   font-family: var(--font-serif);
   color: var(--ink);
-  background: var(--bg);
+  background:
+    radial-gradient(circle at 20% 10%, rgba(239, 217, 176, .35), transparent 45%),
+    radial-gradient(circle at 80% 60%, rgba(166, 124, 90, .08), transparent 50%),
+    var(--bg);
   min-height: 100vh;
+}
+
+:focus-visible {
+  outline: 2px solid var(--caramel);
+  outline-offset: 3px;
 }
 
 /* ===== Pantalla del sobre ===== */
@@ -599,8 +607,9 @@ body.locked .progress {
 }
 
 /* ===== Padres ===== */
-.parent {
-  margin-bottom: 2.2rem;
+.parents__grid {
+  display: grid;
+  gap: 2.2rem;
 }
 
 .parent h3 {
@@ -608,7 +617,7 @@ body.locked .progress {
   font-weight: 600;
   letter-spacing: .3em;
   text-transform: uppercase;
-  color: var(--caramel);
+  color: var(--caramel-ink);
   margin-bottom: .6rem;
 }
 
@@ -617,20 +626,51 @@ body.locked .progress {
   line-height: 1.35;
 }
 
+@media (min-width: 560px) {
+  .parents__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    position: relative;
+  }
+
+  .parents__grid::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 10%;
+    bottom: 10%;
+    width: 1px;
+    background: linear-gradient(transparent, rgba(166, 124, 90, .5), transparent);
+  }
+}
+
 /* ===== Mensaje ===== */
 .verse {
+  position: relative;
   max-width: none;
-  background: var(--brown);
+  background: radial-gradient(circle at 50% 0%, #7d5843 0%, var(--brown) 75%);
   color: var(--paper);
   padding: 4.5rem 2rem calc(4.5rem + env(safe-area-inset-bottom));
 }
 
 .verse__text {
+  position: relative;
   max-width: 30rem;
   margin: 0 auto;
   font-size: 1.45rem;
   line-height: 1.6;
   font-style: italic;
+}
+
+.verse__text::before {
+  content: "“";
+  display: block;
+  font-family: var(--font-script);
+  font-size: 3.2rem;
+  line-height: .6;
+  color: var(--cream);
+  opacity: .55;
+  margin-bottom: .4rem;
 }
 
 /* ===== Fecha y calendario ===== */
@@ -678,7 +718,7 @@ body.locked .progress {
 .calendar__grid .dow {
   font-size: .8rem;
   font-weight: 600;
-  color: var(--caramel);
+  color: var(--caramel-ink);
   padding-bottom: .4rem;
 }
 
@@ -710,6 +750,15 @@ body.locked .progress {
 }
 
 /* ----- Cuenta regresiva ----- */
+.countdown__kicker {
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--caramel-ink);
+  margin-bottom: .8rem;
+}
+
 .countdown {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -719,9 +768,10 @@ body.locked .progress {
 }
 
 .countdown div {
-  padding: .9rem 0 .7rem;
+  padding: .95rem 0 .75rem;
   border-radius: 14px;
-  background: var(--brown);
+  background: linear-gradient(180deg, #77533f 0%, var(--brown) 100%);
+  border-top: 1px solid rgba(239, 217, 176, .45);
   color: var(--paper);
   box-shadow: 0 10px 22px rgba(47, 31, 26, .25);
 }
@@ -815,7 +865,7 @@ body.locked .progress {
   font-weight: 600;
   letter-spacing: .3em;
   text-transform: uppercase;
-  color: var(--caramel);
+  color: var(--caramel-ink);
 }
 
 .venue__row p {
@@ -875,6 +925,24 @@ body.locked .progress {
 
 .btn--ghost::after {
   display: none;
+}
+
+.btn--sm {
+  padding: .7rem 1.5rem;
+  font-size: .82rem;
+  letter-spacing: .16em;
+}
+
+@media (hover: hover) {
+  .btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 26px rgba(47, 31, 26, .35);
+  }
+
+  .btn--ghost:hover:not(:disabled) {
+    background: rgba(107, 74, 55, .08);
+    box-shadow: none;
+  }
 }
 
 /* ===== Itinerario ===== */
@@ -1126,7 +1194,7 @@ body.locked .progress {
   font-weight: 600;
   letter-spacing: .2em;
   text-transform: uppercase;
-  color: var(--caramel);
+  color: var(--caramel-ink);
 }
 
 .field input,
@@ -1239,6 +1307,10 @@ body.locked .progress {
   margin-top: .5rem;
 }
 
+.rsvp__done .btn {
+  margin-top: 1.2rem;
+}
+
 /* ===== Agregar al calendario ===== */
 .calendar-cta {
   background: var(--paper);
@@ -1268,7 +1340,7 @@ body.locked .progress {
   padding: 3.5rem 1.5rem calc(5.5rem + env(safe-area-inset-bottom));
   text-align: center;
   color: var(--paper);
-  background: var(--brown);
+  background: radial-gradient(circle at 50% 0%, #7d5843 0%, var(--brown) 75%);
 }
 
 .footer__mono {
@@ -1376,6 +1448,76 @@ body.locked .quick-nav {
   .quick-nav {
     display: none !important;
   }
+}
+
+/* ===== Navegación superior (escritorio/tablet) ===== */
+.top-nav {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .top-nav {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    padding: .4rem .6rem;
+    border-radius: 999px;
+    background: rgba(253, 246, 234, .88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(166, 124, 90, .4);
+    box-shadow: 0 10px 26px rgba(47, 31, 26, .16);
+    opacity: 0;
+    transform: translate(-50%, -12px);
+    pointer-events: none;
+    transition: opacity .35s ease, transform .35s ease;
+  }
+
+  .top-nav.visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+  }
+
+  body.locked .top-nav {
+    display: none;
+  }
+
+  .top-nav a {
+    padding: .45rem .85rem;
+    border-radius: 999px;
+    font-size: .92rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    color: var(--brown);
+    text-decoration: none;
+    transition: background .2s, color .2s;
+  }
+
+  .top-nav a:hover {
+    background: rgba(166, 124, 90, .18);
+  }
+}
+
+/* ===== Toast de notificación ===== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(5.2rem + env(safe-area-inset-bottom));
+  z-index: 30;
+  transform: translateX(-50%);
+  padding: .65rem 1.3rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  letter-spacing: .05em;
+  color: var(--paper);
+  background: var(--ink);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .28);
+  animation: rise .25s ease both;
 }
 
 /* ===== Animaciones ===== */

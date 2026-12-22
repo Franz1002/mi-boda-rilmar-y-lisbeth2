@@ -108,16 +108,18 @@
         <section class="section parents">
             <h2 class="title reveal">Con la bendición de Dios y de nuestros padres</h2>
 
-            <div class="parent reveal">
-                <h3>Padres del novio</h3>
-                <p>Edgar Arenas Marin</p>
-                <p>Emiliana Quiroz Parra</p>
-            </div>
+            <div class="parents__grid">
+                <div class="parent reveal">
+                    <h3>Padres del novio</h3>
+                    <p>Edgar Arenas Marin</p>
+                    <p>Emiliana Quiroz Parra</p>
+                </div>
 
-            <div class="parent reveal">
-                <h3>Padres de la novia</h3>
-                <p>Filiberto Cori</p>
-                <p>Valentina Copaly Morales</p>
+                <div class="parent reveal">
+                    <h3>Padres de la novia</h3>
+                    <p>Filiberto Cori</p>
+                    <p>Valentina Copaly Morales</p>
+                </div>
             </div>
         </section>
 
@@ -136,6 +138,7 @@
 
             <p class="date__full reveal">Sábado 16 de enero de 2027</p>
 
+            <p class="countdown__kicker reveal">Faltan</p>
             <div class="countdown reveal" id="countdown">
                 <div><b id="cd-d">00</b><span>Días</span></div>
                 <div><b id="cd-h">00</b><span>Horas</span></div>
@@ -298,6 +301,7 @@
             <div class="rsvp__done" id="rsvpDone" hidden role="status" aria-live="polite">
                 <p class="rsvp__done-title">¡Gracias!</p>
                 <p id="rsvpDoneText"></p>
+                <button class="btn btn--ghost btn--sm" type="button" id="rsvpReset">Enviar otra confirmación</button>
             </div>
         </section>
 
@@ -308,9 +312,22 @@
             <div class="cta reveal">
                 <a class="btn" id="gcal" href="#" target="_blank" rel="noopener noreferrer">Google Calendar</a>
                 <button class="btn btn--ghost" type="button" id="ics">iPhone / Otro calendario</button>
+                <button class="btn btn--ghost btn--sm" type="button" id="shareInvite">Compartir invitación</button>
             </div>
         </section>
     </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <nav class="top-nav" id="topNav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#fecha">Fecha</a>
+        <a href="#lugar">Lugar</a>
+        <a href="#itinerario">Itinerario</a>
+        <a href="#vestimenta">Vestimenta</a>
+        <a href="#fotos">Fotos</a>
+        <a href="#confirmar">Confirmar</a>
+    </nav>
 
     <footer class="footer">
         <p class="footer__mono">R&amp;L</p>

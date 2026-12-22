@@ -128,7 +128,7 @@ document.addEventListener('visibilitychange', () => {
     wasPlaying = !song.paused;
     song.pause();
   } else if (wasPlaying) {
-    song.play().catch(() => {});
+    song.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
   }
 });
 
@@ -248,20 +248,41 @@ const rsvpForm  = document.getElementById('rsvpForm');
 const rsvpError = document.getElementById('rsvpError');
 const rsvpBtn   = document.getElementById('rsvpBtn');
 
+const RSVP_STORAGE_KEY = 'wedding-rsvp';
+const rsvpDone  = document.getElementById('rsvpDone');
+const rsvpReset = document.getElementById('rsvpReset');
+
 function showError(msg) {
   rsvpError.textContent = msg;
   rsvpError.hidden = false;
   rsvpError.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
-function showThanks(nombre, adultos, ninos) {
+function showThanks(nombre, adultos, ninos, { celebrate = true } = {}) {
   const partes = [`${adultos} ${adultos === 1 ? 'adulto' : 'adultos'}`];
   if (ninos) partes.push(`${ninos} ${ninos === 1 ? 'niño' : 'niños'}`);
   document.getElementById('rsvpDoneText').textContent =
     `${nombre}, recibimos tu confirmación para ${partes.join(' y ')}. ¡Nos vemos el 16 de enero!`;
   rsvpForm.hidden = true;
-  document.getElementById('rsvpDone').hidden = false;
-  launchPetals(24);
+  rsvpDone.hidden = false;
+  if (celebrate) launchPetals(24);
+}
+
+try {
+  const savedRsvp = JSON.parse(localStorage.getItem(RSVP_STORAGE_KEY) || 'null');
+  if (savedRsvp && savedRsvp.nombre) {
+    showThanks(savedRsvp.nombre, savedRsvp.adultos || 1, savedRsvp.ninos || 0, { celebrate: false });
+  }
+} catch (_) {}
+
+if (rsvpReset) {
+  rsvpReset.addEventListener('click', () => {
+    try { localStorage.removeItem(RSVP_STORAGE_KEY); } catch (_) {}
+    rsvpDone.hidden = true;
+    rsvpForm.hidden = false;
+    rsvpBtn.disabled = false;
+    rsvpBtn.textContent = 'Confirmar asistencia';
+  });
 }
 
 rsvpForm.addEventListener('submit', async (e) => {
@@ -307,6 +328,9 @@ rsvpForm.addEventListener('submit', async (e) => {
       return;
     }
 
+    try {
+      localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify({ nombre, adultos, ninos }));
+    } catch (_) {}
     showThanks(nombre, adultos, ninos);
   } catch (err) {
     console.error('[RSVP]', err);
@@ -373,8 +397,18 @@ document.getElementById('ics').addEventListener('click', () => {
 });
 
 /* ============================================================
-   COMPARTIR GALERÍA (Web Share API)
+   COMPARTIR GALERÍA E INVITACIÓN (Web Share API + Toast)
    ============================================================ */
+const toastEl = document.getElementById('toast');
+let toastTimer;
+function showToast(msg) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2600);
+}
+
 const shareGallery = document.getElementById('shareGallery');
 if (shareGallery && navigator.share) {
   shareGallery.hidden = false;
@@ -384,6 +418,31 @@ if (shareGallery && navigator.share) {
       text: 'Sube tus fotos aquí 💛',
       url: WEDDING.gallery,
     }).catch(() => {});
+  });
+}
+
+const shareInvite = document.getElementById('shareInvite');
+if (shareInvite) {
+  shareInvite.addEventListener('click', async () => {
+    const shareUrl = location.href.split('#')[0];
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Boda de Rilmar y Lisbeth',
+          text: '¡Nos casamos! Te invitamos a nuestra boda el 16 de enero de 2027 💍',
+          url: shareUrl,
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      showToast('Enlace de invitación copiado');
+    } catch (_) {
+      showToast('Copia el enlace desde tu navegador');
+    }
   });
 }
 
@@ -494,16 +553,24 @@ window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
 /* ============================================================
-   MENÚ RÁPIDO MÓVIL
+   MENÚ RÁPIDO MÓVIL Y NAVEGACIÓN SUPERIOR
    ============================================================ */
 const quickNav     = document.getElementById('quickNav');
 const quickNavBtn  = document.getElementById('quickNavBtn');
 const quickNavMenu = document.getElementById('quickNavMenu');
+const topNav       = document.getElementById('topNav');
 
 const navObs = new IntersectionObserver(([entry]) => {
-  quickNav.classList.toggle('visible', !entry.isIntersecting);
+  const show = !entry.isIntersecting;
+  quickNav.classList.toggle('visible', show);
+  if (topNav) topNav.classList.toggle('visible', show);
 }, { rootMargin: '0px 0px -30% 0px' });
 navObs.observe(heroEl);
+
+function closeQuickNav() {
+  quickNavMenu.hidden = true;
+  quickNavBtn.setAttribute('aria-expanded', 'false');
+}
 
 quickNavBtn.addEventListener('click', () => {
   const isOpen = !quickNavMenu.hidden;
@@ -512,16 +579,17 @@ quickNavBtn.addEventListener('click', () => {
 });
 
 quickNavMenu.addEventListener('click', (e) => {
-  if (e.target.tagName === 'A') {
-    quickNavMenu.hidden = true;
-    quickNavBtn.setAttribute('aria-expanded', 'false');
-  }
+  if (e.target.tagName === 'A') closeQuickNav();
 });
 
 document.addEventListener('click', (e) => {
-  if (!quickNavMenu.hidden && !quickNav.contains(e.target)) {
-    quickNavMenu.hidden = true;
-    quickNavBtn.setAttribute('aria-expanded', 'false');
+  if (!quickNavMenu.hidden && !quickNav.contains(e.target)) closeQuickNav();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !quickNavMenu.hidden) {
+    closeQuickNav();
+    quickNavBtn.focus();
   }
 });
 
