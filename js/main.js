@@ -189,12 +189,21 @@ function setValue(el, value) {
   el.classList.add('pop');
 }
 
+const WEDDING_END = new Date(WEDDING.end).getTime();
+const cdKicker = document.querySelector('.countdown__kicker');
+const cdDone   = document.getElementById('cd-done');
+
+// Antes: cuenta regresiva · Durante: "¡Hoy es el gran día!" · Después: agradecimiento
 function tick() {
-  const diff = TARGET - Date.now();
+  const now  = Date.now();
+  const diff = TARGET - now;
   if (diff <= 0) {
+    const ended = now > WEDDING_END;
+    if (cdKicker) cdKicker.hidden = true;
     document.getElementById('countdown').hidden = true;
-    document.getElementById('cd-done').hidden = false;
-    return false;
+    cdDone.textContent = ended ? '¡Gracias por acompañarnos!' : '¡Hoy es el gran día!';
+    cdDone.hidden = false;
+    return !ended;
   }
   const s = Math.floor(diff / 1000);
   setValue(cd.d, pad(Math.floor(s / 86400)));
