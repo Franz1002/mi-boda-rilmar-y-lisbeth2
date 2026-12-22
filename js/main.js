@@ -31,7 +31,15 @@ function setPlaying(on) {
 /* ============================================================
    INTRO: saltar si ya se abrió (sessionStorage)
    ============================================================ */
-const WAS_OPENED = sessionStorage.getItem('wedding-opened') === '1';
+// Si el navegador bloquea el almacenamiento, el sobre debe abrir igual
+function wasOpened() {
+  try { return sessionStorage.getItem('wedding-opened') === '1'; } catch (_) { return false; }
+}
+function rememberOpened() {
+  try { sessionStorage.setItem('wedding-opened', '1'); } catch (_) {}
+}
+
+const WAS_OPENED = wasOpened();
 
 if (WAS_OPENED && intro) {
   intro.remove();
@@ -59,7 +67,7 @@ if (envelope && !opened) {
     setTimeout(() => {
       intro.classList.add('is-hidden');
       document.body.classList.remove('locked');
-      sessionStorage.setItem('wedding-opened', '1');
+      rememberOpened();
       document.dispatchEvent(new Event('invitation:opened'));
       setTimeout(() => intro.remove(), 900);
     }, 2200);
